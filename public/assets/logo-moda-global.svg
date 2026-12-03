@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 44" fill="none" role="img" aria-label="Moda Global">
+  <defs>
+    <linearGradient id="mg-gold" x1="0" y1="0" x2="240" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6C88A"/>
+      <stop offset="50%" stop-color="#D4AF6A"/>
+      <stop offset="100%" stop-color="#B58E49"/>
+    </linearGradient>
+  </defs>
+  <!-- Luxury Octagonal Monogram Emblem -->
+  <polygon points="14,4 30,4 40,14 40,30 30,40 14,40 4,30 4,14" stroke="url(#mg-gold)" stroke-width="1.35" fill="none"/>
+  <polygon points="15.5,7.5 28.5,7.5 36.5,15.5 36.5,28.5 28.5,36.5 15.5,36.5 7.5,28.5 7.5,15.5" stroke="url(#mg-gold)" stroke-opacity="0.35" stroke-width="0.75" fill="none"/>
+  <path d="M13 28V16L18.5 23.5L24 16V28" stroke="url(#mg-gold)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31.2 19.2C30.4 17.5 28.9 16.5 27.1 16.5C24.4 16.5 22.5 18.8 22.5 22C22.5 25.2 24.4 27.5 27.3 27.5C29.7 27.5 31.3 25.9 31.4 23.5H27.7" stroke="url(#mg-gold)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Editorial Wordmark -->
+  <text x="54" y="23" fill="#F5F1E8" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" letter-spacing="4.2" font-weight="500">MODA GLOBAL</text>
+  <text x="55" y="35" fill="#D4AF6A" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" letter-spacing="2.8" font-weight="500">ALTA PERFUMERÍA</text>
+</svg>

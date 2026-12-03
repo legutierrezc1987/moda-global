@@ -1,0 +1,594 @@
+/* Minimalist Luxury Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: var(--z-navbar);
+  padding: 0.9rem var(--gutter);
+  background: linear-gradient(180deg, rgba(8, 10, 12, 0.86) 0%, rgba(8, 10, 12, 0) 100%);
+  transition: background-color 260ms ease, border-color 260ms ease, backdrop-filter 260ms ease;
+  border-bottom: 1px solid transparent;
+}
+
+.navbar.is-scrolled {
+  background: rgba(8, 10, 12, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--border-gold);
+}
+
+.navbar__inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.navbar__logo {
+  height: 36px;
+  width: auto;
+}
+
+.navbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.navbar__link {
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 180ms ease;
+}
+
+.navbar__link:hover {
+  color: var(--gold-hover);
+}
+
+.navbar__cta {
+  min-height: 40px;
+  padding: 0.58rem 1.15rem;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 767px) {
+  .navbar__link {
+    display: none;
+  }
+
+  .navbar__link--mobile {
+    display: inline-flex;
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-gold);
+    background: rgba(8, 10, 12, 0.55);
+  }
+
+  .navbar__logo {
+    height: 29px;
+  }
+
+  .navbar__cta {
+    display: none;
+  }
+}
+
+/* Post-Canvas Solid Transition */
+.post-canvas {
+  position: relative;
+  z-index: 5;
+  background-color: var(--bg-obsidian);
+}
+
+/* Infinite Houses Marquee */
+.marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid var(--border-gold);
+  border-bottom: 1px solid var(--border-gold);
+  background: linear-gradient(90deg, #090b0e 0%, #111419 50%, #090b0e 100%);
+  padding-block: 1.25rem;
+}
+
+.marquee::before,
+.marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(2.5rem, 8vw, 7rem);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--bg-obsidian) 0%, transparent 100%);
+}
+
+.marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--bg-obsidian) 0%, transparent 100%);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding-right: 1.6rem;
+  flex-shrink: 0;
+}
+
+.marquee__item {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--text-ivory);
+  white-space: nowrap;
+}
+
+.marquee__dot {
+  color: var(--gold);
+  font-size: 1.2rem;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    padding-inline: var(--gutter);
+  }
+
+  .marquee__group[aria-hidden='true'] {
+    display: none;
+  }
+
+  .marquee__group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+}
+
+/* Interactive Catalog Section */
+.catalog-section {
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.catalog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.catalog-header__copy {
+  max-width: 600px;
+}
+
+.catalog-header__title {
+  margin-top: 0.85rem;
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+}
+
+.catalog-header__subtitle {
+  margin: 1.05rem 0 0;
+  padding-left: 1rem;
+  border-left: 1px solid var(--border-gold);
+  color: #a9a193;
+  font-size: 0.96rem;
+  font-weight: 300;
+  line-height: 1.72;
+  max-width: 48ch;
+}
+
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.2rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.filter-pill {
+  min-height: 40px;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-gold);
+  background: var(--surface-graphite);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--gold);
+  color: var(--text-ivory);
+}
+
+.filter-pill.is-active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--gold-ink);
+  font-weight: 600;
+}
+
+.catalog-count {
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+/* Perfume Cards Grid */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+@media (max-width: 1024px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.perfume-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.55rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-graphite);
+  border: 1px solid var(--border-gold);
+  overflow: hidden;
+  transition:
+    border-color 240ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease;
+}
+
+.perfume-card:hover {
+  border-color: var(--border-gold-strong);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+.perfume-card__aura {
+  position: absolute;
+  inset: 0;
+  background: var(--card-accent);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.perfume-card__top,
+.perfume-card__body,
+.perfume-card__footer {
+  position: relative;
+  z-index: 1;
+}
+
+.perfume-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.perfume-card__house {
+  font-family: var(--font-kicker);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.perfume-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.24rem 0.68rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(245, 241, 232, 0.16);
+  background: rgba(8, 10, 12, 0.55);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-ivory);
+}
+
+.perfume-card__badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #63c78d;
+}
+
+.perfume-card__badge--featured {
+  border-color: rgba(212, 175, 106, 0.45);
+  color: var(--gold-hover);
+}
+
+.perfume-card__badge--featured::before {
+  background: var(--gold);
+}
+
+.perfume-card__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  color: var(--text-ivory);
+}
+
+.perfume-card__profile {
+  margin: 0.45rem 0 0;
+  font-size: 0.86rem;
+  font-weight: 300;
+  color: #a9a193;
+}
+
+.perfume-card__notes {
+  list-style: none;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.perfume-card__notes li {
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(8, 10, 12, 0.62);
+  border: 1px solid rgba(212, 175, 106, 0.16);
+  font-size: 0.76rem;
+  color: var(--text-ivory);
+}
+
+.perfume-card__footer {
+  margin-top: 1.6rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(212, 175, 106, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.perfume-card__intensity {
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+.perfume-card__cta {
+  width: 100%;
+}
+
+/* Advisory / Personal Concierge Conversion Block */
+.advisory-section {
+  padding-bottom: clamp(4.5rem, 9vw, 7rem);
+}
+
+.advisory-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.2rem, 5vw, 4rem);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(212, 175, 106, 0.18), transparent 55%),
+    var(--surface-graphite);
+  border: 1px solid var(--border-gold);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.advisory-card__copy {
+  max-width: 620px;
+}
+
+.advisory-card__title {
+  margin-top: 0.85rem;
+  font-size: clamp(1.95rem, 3.8vw, 3rem);
+}
+
+.advisory-card__text {
+  margin: 1rem 0 0;
+  padding-left: 1rem;
+  border-left: 1px solid var(--border-gold);
+  color: #a9a193;
+  font-size: 0.96rem;
+  font-weight: 300;
+  line-height: 1.72;
+  max-width: 50ch;
+}
+
+.advisory-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+  font-size: 0.84rem;
+  color: var(--text-ivory);
+}
+
+.advisory-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.advisory-card__meta span::before {
+  content: '✦';
+  color: var(--gold);
+  font-size: 0.75rem;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border-gold);
+  padding-block: 3rem 5.5rem;
+  background: #06080a;
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.footer__logo {
+  height: 34px;
+  width: auto;
+}
+
+.footer__tagline {
+  margin: 0.45rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.footer__wa-link {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.footer__wa-link:hover {
+  color: var(--gold-hover);
+}
+
+@media (max-width: 640px) {
+  .footer__right {
+    align-items: flex-start;
+  }
+}
+
+/* Floating Primary WhatsApp Window CTA (revealed after Hero to avoid double CTA clutter) */
+.floating-wa {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 1.75rem);
+  bottom: clamp(1rem, 2.5vw, 1.75rem);
+  z-index: var(--z-floating-cta);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.74rem 1.3rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-hover) 100%);
+  color: var(--gold-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition:
+    opacity 260ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.floating-wa.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.floating-wa.is-visible:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 38px rgba(212, 175, 106, 0.36),
+    0 0 0 1px rgba(255, 255, 255, 0.32) inset;
+}
+
+@media (max-width: 480px) {
+  .floating-wa {
+    padding: 0.72rem 1.1rem;
+    font-size: 0.8rem;
+  }
+}

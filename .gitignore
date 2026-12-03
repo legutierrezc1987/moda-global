@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.atl/
+.DS_Store
+*.log
+Camera_moving_on_perfume_bottles_*.mp4

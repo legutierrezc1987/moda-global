@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moda Global — Alta Perfumería de Diseñador | El mundo a tu alcance</title>
+    <meta
+      name="description"
+      content="Moda Global: alta perfumería de diseñador y las casas más buscadas del mundo a un precio extraordinario. Cotiza y pide directo por WhatsApp."
+    />
+    <meta name="theme-color" content="#080A0C" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+    <!-- Instant Native LCP Preload (Viewport-aware) -->
+    <link
+      rel="preload"
+      as="image"
+      href="./frames/desktop/frame_0001.webp"
+      media="(min-width: 768px)"
+      fetchpriority="high"
+      type="image/webp"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./frames/mobile/frame_0001.webp"
+      media="(max-width: 767px)"
+      fetchpriority="high"
+      type="image/webp"
+    />
+
+    <!-- Editorial Luxury Fonts: Bodoni Moda (Display), Cinzel (Section Kicker), Cormorant Garamond (Italic Accent), Plus Jakarta Sans (Body/UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Non-blocking subtle gold preload bar (fades out when Phase 1 skeleton finishes) -->
+    <div id="preload-bar" class="preload-bar" aria-hidden="true">
+      <div id="preload-bar-fill" class="preload-bar__fill"></div>
+    </div>
+
+    <!-- Minimalist Navbar -->
+    <header id="navbar" class="navbar">
+      <div class="navbar__inner">
+        <a href="#inicio" class="navbar__brand" aria-label="Moda Global Inicio">
+          <img
+            src="./assets/logo-moda-global.svg"
+            alt="Moda Global — Alta Perfumería"
+            class="navbar__logo"
+            width="210"
+            height="36"
+          />
+        </a>
+
+        <nav class="navbar__nav" aria-label="Navegación principal">
+          <a href="#catalogo" class="navbar__link navbar__link--mobile">Catálogo</a>
+          <a href="#asesoria" class="navbar__link">Asesoría</a>
+          <a
+            href="https://wa.me/523313656375?text=Hola%20Moda%20Global%2C%20quiero%20hacer%20un%20pedido%20de%20perfume."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--gold navbar__cta"
+            aria-label="Pedir por WhatsApp"
+          >
+            <svg class="wa-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.88 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"
+              />
+            </svg>
+            <span>Pedir por WhatsApp</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <!-- Cinematic Sticky Scrollytelling Stage (480svh) -->
+      <section id="scrolly-track" class="scrolly-track" aria-label="Experiencia cinematográfica Moda Global">
+        <div id="scrolly-stage" class="scrolly-stage">
+          <!-- High-performance 2D Canvas -->
+          <canvas id="scrolly-canvas" class="scrolly-canvas" aria-hidden="true"></canvas>
+
+          <!-- Instant Native LCP Poster (zero blocking preloader) -->
+          <picture>
+            <source media="(max-width: 767px)" srcset="./frames/mobile/frame_0001.webp" type="image/webp" />
+            <img
+              id="hero-lcp-poster"
+              class="hero-lcp-poster"
+              src="./frames/desktop/frame_0001.webp"
+              alt="Trío de frascos de alta perfumería de diseñador Moda Global sobre piedra oscura"
+              fetchpriority="high"
+              decoding="sync"
+              width="1280"
+              height="720"
+            />
+          </picture>
+
+          <!-- Subtle Obsidian Edge Vignette -->
+          <div class="stage-vignette" aria-hidden="true"></div>
+
+          <!-- 5 Narrative Chapters -->
+          <div class="chapters-layer">
+            <!-- 01. Hero (0% - 15%) -->
+            <article id="chapter-1" data-chapter="1" class="chapter chapter--hero">
+              <div class="chapter__scrim" aria-hidden="true"></div>
+              <div class="chapter__content">
+                <span class="eyebrow">MODA GLOBAL</span>
+                <h1 class="display-title chapter__title" data-split-heading>
+                  Alta perfumería de diseñador. <em>El mundo a tu alcance.</em>
+                </h1>
+                <p class="chapter__copy">
+                  Las casas más deseadas del mundo con calidad premium, fijación duradera y envío directo por WhatsApp.
+                </p>
+                <div class="chapter__actions">
+                  <a
+                    href="https://wa.me/523313656375?text=Hola%20Moda%20Global%2C%20me%20interesa%20conocer%20los%20perfumes%20disponibles%20y%20sus%20precios."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--gold"
+                  >
+                    <svg class="wa-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                      <path
+                        fill="currentColor"
+                        d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.88 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"
+                      />
+                    </svg>
+                    <span>Pedir por WhatsApp</span>
+                  </a>
+                  <a href="#catalogo" class="btn btn--ghost">Ver catálogo</a>
+                </div>
+                <div class="hero-scroll-cue" aria-hidden="true">
+                  <span class="hero-scroll-cue__line"></span>
+                  <span>Desliza para descubrir</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02. Revelación (15% - 42%) -->
+            <article id="chapter-2" data-chapter="2" class="chapter chapter--right">
+              <div class="chapter__scrim" aria-hidden="true"></div>
+              <div class="chapter__content">
+                <span class="eyebrow">02 · REVELACIÓN</span>
+                <h2 class="display-title chapter__title" data-split-heading>
+                  Originalidad y <em>presencia</em>
+                </h2>
+                <p class="chapter__copy">
+                  Las casas más buscadas del mundo, seleccionadas para ti.
+                </p>
+              </div>
+            </article>
+
+            <!-- 03. Textura y aroma (42% - 70%) -->
+            <article id="chapter-3" data-chapter="3" class="chapter chapter--left">
+              <div class="chapter__scrim" aria-hidden="true"></div>
+              <div class="chapter__content">
+                <span class="eyebrow">03 · TEXTURA Y AROMA</span>
+                <h2 class="display-title chapter__title" data-split-heading>
+                  Lujo <em>inteligente</em>
+                </h2>
+                <p class="chapter__copy">
+                  Calidad premium y fijación impecable a un precio extraordinario.
+                </p>
+              </div>
+            </article>
+
+            <!-- 04. Clímax Hero (70% - 90%) -->
+            <article id="chapter-4" data-chapter="4" class="chapter chapter--center-bottom">
+              <div class="chapter__scrim" aria-hidden="true"></div>
+              <div class="chapter__content">
+                <span class="eyebrow">04 · SELECCIÓN ESTRELLA</span>
+                <h2 class="display-title chapter__title" data-split-heading>
+                  Tu próxima <em>firma olfativa</em>
+                </h2>
+                <p class="chapter__copy">
+                  Montblanc, Valentino, Prada, Dolce &amp; Gabbana, 9PM y más.
+                </p>
+              </div>
+            </article>
+
+            <!-- 05. Conversión (90% - 100%) -->
+            <article id="chapter-5" data-chapter="5" class="chapter chapter--exit">
+              <div class="chapter__scrim" aria-hidden="true"></div>
+              <div class="chapter__content">
+                <span class="eyebrow">05 · PEDIDO DIRECTO</span>
+                <h2 class="display-title chapter__title" data-split-heading>
+                  Explora el catálogo y cotiza al instante
+                </h2>
+                <div class="chapter__actions">
+                  <a href="#catalogo" class="btn btn--gold">Explorar fragancias</a>
+                  <a
+                    href="https://wa.me/523313656375?text=Hola%20Moda%20Global%2C%20quiero%20hacer%20un%20pedido%20de%20perfume."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--ghost"
+                  >
+                    WhatsApp directo
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Subtle Scroll Progress Hairline -->
+          <div class="scroll-progress" aria-hidden="true">
+            <div id="scroll-progress-fill" class="scroll-progress__fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Post-Canvas Solid Obsidian Experience -->
+      <div class="post-canvas">
+        <!-- 1. Infinite Houses Marquee -->
+        <section class="marquee" aria-label="Casas de perfumería disponibles">
+          <div id="marquee-track" class="marquee__track"></div>
+        </section>
+
+        <!-- 2. Interactive Olfactive Catalog -->
+        <section id="catalogo" class="catalog-section" data-reveal>
+          <div class="container">
+            <div class="catalog-header">
+              <div class="catalog-header__copy">
+                <span class="eyebrow">CATÁLOGO SELECTO</span>
+                <h2 class="display-title catalog-header__title">
+                  Nuestras 9 fragancias <em>estrella</em>
+                </h2>
+                <p class="catalog-header__subtitle">
+                  Filtra por perfil olfativo y solicita tu cotización o pedido inmediato por WhatsApp.
+                </p>
+              </div>
+              <span id="catalog-count" class="catalog-count" aria-live="polite">9 fragancias</span>
+            </div>
+
+            <div class="catalog-toolbar">
+              <div
+                id="catalog-filters"
+                class="filter-bar"
+                role="group"
+                aria-label="Filtrar catálogo por perfil olfativo"
+              ></div>
+            </div>
+
+            <div id="catalog-grid" class="catalog-grid"></div>
+          </div>
+        </section>
+
+        <!-- 3. Personal Concierge & Direct WhatsApp Conversion -->
+        <section id="asesoria" class="advisory-section" data-reveal>
+          <div class="container">
+            <div class="advisory-card">
+              <div class="advisory-card__copy">
+                <span class="eyebrow">ASESORÍA PERSONALIZADA</span>
+                <h2 class="display-title advisory-card__title">
+                  ¿Buscas un aroma <em>en especial</em> o un regalo?
+                </h2>
+                <p class="advisory-card__text">
+                  Escríbenos directo y te recomendamos el ideal según la ocasión, estilo y presupuesto.
+                </p>
+                <div class="advisory-card__meta">
+                  <span>Atención inmediata por WhatsApp</span>
+                  <span>Catálogo curado de diseñador</span>
+                  <span>Excelente precio y fijación</span>
+                </div>
+              </div>
+
+              <div>
+                <a
+                  href="https://wa.me/523313656375?text=Hola%20Moda%20Global%2C%20quiero%20hacer%20un%20pedido%20de%20perfume."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--gold"
+                >
+                  <svg class="wa-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.88 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"
+                    />
+                  </svg>
+                  <span>Escribir por WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Minimalist Luxury Footer -->
+        <footer class="footer">
+          <div class="container footer__inner">
+            <div>
+              <img
+                src="./assets/logo-moda-global.svg"
+                alt="Moda Global"
+                class="footer__logo"
+                width="200"
+                height="34"
+              />
+              <p class="footer__tagline">El mundo a tu alcance · Alta perfumería de diseñador.</p>
+            </div>
+            <div class="footer__right">
+              <a
+                href="https://wa.me/523313656375?text=Hola%20Moda%20Global%2C%20quiero%20hacer%20un%20pedido%20de%20perfume."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer__wa-link"
+              >
+                WhatsApp directo: 33 1365 6375
+              </a>
+              <span>© 2026 Moda Global. Todos los derechos reservados.</span>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <!-- Elegant Floating Champagne Gold WhatsApp Window CTA -->
+    <a
+      href="https://wa.me/523313656375?text=Hola%20Moda%20Global%2C%20quiero%20hacer%20un%20pedido%20de%20perfume."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="floating-wa"
+      aria-label="Hacer pedido directo por WhatsApp al 3313656375"
+    >
+      <svg class="wa-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.88 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"
+        />
+      </svg>
+      <span>Pedir por WhatsApp</span>
+    </a>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

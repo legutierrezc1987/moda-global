@@ -1,0 +1,42 @@
+:root {
+  /* Core Luxury Nocturnal Palette */
+  --bg-obsidian: #080a0c;
+  --bg-obsidian-rgb: 8, 10, 12;
+  --surface-graphite: #111419;
+  --surface-graphite-elevated: #171b22;
+  --border-gold: rgba(212, 175, 106, 0.22);
+  --border-gold-strong: rgba(212, 175, 106, 0.48);
+
+  /* Metallic Accent */
+  --gold: #d4af6a;
+  --gold-hover: #e6c88a;
+  --gold-soft: rgba(212, 175, 106, 0.14);
+  --gold-ink: #0a0b0d;
+
+  /* Typography Ink */
+  --text-ivory: #f5f1e8;
+  --text-muted: #b5aea0;
+  --text-subtle: #8b8579;
+
+  /* Fonts: 3-Tier Haute Parfumerie Hierarchy */
+  --font-kicker: 'Cinzel', 'Plus Jakarta Sans', serif;
+  --font-display: 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1220px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+
+  /* Z-index Scale */
+  --z-canvas: 1;
+  --z-poster: 2;
+  --z-scrim: 3;
+  --z-chapters: 4;
+  --z-progress: 30;
+  --z-navbar: 40;
+  --z-floating-cta: 45;
+}

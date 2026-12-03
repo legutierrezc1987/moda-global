@@ -1,0 +1,15 @@
+{
+  "fps": 20,
+  "frameCount": 200,
+  "pattern": "frame_%04d.webp",
+  "desktop": {
+    "width": 1280,
+    "path": "/frames/desktop",
+    "totalMB": 5.73
+  },
+  "mobile": {
+    "width": 720,
+    "path": "/frames/mobile",
+    "totalMB": 2.16
+  }
+}

@@ -1,0 +1,426 @@
+/* Non-blocking top gold preload progress bar */
+.preload-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: var(--z-progress);
+  pointer-events: none;
+  background: rgba(212, 175, 106, 0.12);
+  opacity: 1;
+  transition: opacity 420ms ease;
+}
+
+.preload-bar.is-complete {
+  opacity: 0;
+}
+
+.preload-bar__fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0.06);
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-hover) 100%);
+  transition: transform 180ms ease-out;
+}
+
+/* Scroll Progress Hairline (bottom of sticky stage) */
+.scroll-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 8;
+  pointer-events: none;
+  background: rgba(245, 241, 232, 0.08);
+}
+
+.scroll-progress__fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, rgba(212, 175, 106, 0.45), var(--gold-hover));
+  will-change: transform;
+}
+
+/* Sticky Scrollytelling Track — strictly width: 100% and svh (zero 100vw / 100vh) */
+.scrolly-track {
+  position: relative;
+  width: 100%;
+  height: 420svh;
+  background-color: var(--bg-obsidian);
+}
+
+@media (max-width: 767px) {
+  .scrolly-track {
+    height: 340svh;
+  }
+}
+
+.scrolly-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background-color: var(--bg-obsidian);
+}
+
+/* Canvas & Instant Native LCP Poster */
+.scrolly-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-canvas);
+}
+
+.hero-lcp-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: var(--z-poster);
+  opacity: 1;
+  transition: opacity 420ms ease-out;
+  pointer-events: none;
+}
+
+.hero-lcp-poster.is-hidden {
+  opacity: 0;
+}
+
+/* Subtle global vignette to anchor obsidian edges */
+.stage-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-scrim);
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 10, 12, 0.56) 0%, rgba(8, 10, 12, 0) 18%, rgba(8, 10, 12, 0) 76%, rgba(8, 10, 12, 0.88) 100%);
+}
+
+/* Narrative Chapters Overlay */
+.chapters-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-chapters);
+  pointer-events: none;
+}
+
+.chapter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: clamp(5rem, 8svh, 6.5rem) var(--gutter) clamp(2.5rem, 6svh, 4.5rem);
+  will-change: transform, opacity;
+}
+
+.chapter__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.chapter__content {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  pointer-events: auto;
+}
+
+.chapter__title {
+  margin-top: 0.7rem;
+  font-size: clamp(2.2rem, 4.8vw, 4.1rem);
+  text-shadow: 0 2px 24px rgba(8, 10, 12, 0.72);
+}
+
+.chapter__copy {
+  margin: 1rem 0 0;
+  font-size: clamp(0.94rem, 1.25vw, 1.04rem);
+  font-weight: 300;
+  line-height: 1.72;
+  letter-spacing: 0.01em;
+  color: #ccc5b8;
+  max-width: 44ch;
+  text-shadow: 0 1px 16px rgba(8, 10, 12, 0.85);
+}
+
+.chapter__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1.6rem;
+}
+
+.split-line {
+  overflow: hidden;
+}
+
+.split-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* 01. Hero (0% - 15%): Bottom-Left + Radial Dark Scrim */
+.chapter--hero {
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.chapter--hero .chapter__scrim {
+  background: radial-gradient(
+    ellipse 78% 72% at 14% 92%,
+    rgba(8, 10, 12, 0.92) 0%,
+    rgba(8, 10, 12, 0.68) 46%,
+    rgba(8, 10, 12, 0) 82%
+  );
+}
+
+.chapter--hero .chapter__title {
+  font-size: clamp(2.5rem, 5.4vw, 4.6rem);
+}
+
+.hero-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero-scroll-cue__line {
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* 02. Revelación (15% - 42%): Right + Right Lateral Scrim */
+.chapter--right {
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.chapter--right .chapter__content {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.chapter--right .eyebrow {
+  flex-direction: row-reverse;
+}
+
+.chapter--right .chapter__scrim {
+  background: linear-gradient(
+    270deg,
+    rgba(8, 10, 12, 0.9) 0%,
+    rgba(8, 10, 12, 0.68) 38%,
+    rgba(8, 10, 12, 0.14) 68%,
+    rgba(8, 10, 12, 0) 100%
+  );
+}
+
+/* 03. Textura y aroma (42% - 70%): Left + Left Lateral Scrim */
+.chapter--left {
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.chapter--left .chapter__scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(8, 10, 12, 0.9) 0%,
+    rgba(8, 10, 12, 0.68) 38%,
+    rgba(8, 10, 12, 0.14) 68%,
+    rgba(8, 10, 12, 0) 100%
+  );
+}
+
+/* 04. Clímax Hero (70% - 90%): Bottom-Center + Bottom Gradient Scrim */
+.chapter--center-bottom {
+  align-items: flex-end;
+  justify-content: center;
+  text-align: center;
+}
+
+.chapter--center-bottom .chapter__content {
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chapter--center-bottom .chapter__scrim {
+  background: linear-gradient(
+    0deg,
+    rgba(8, 10, 12, 0.94) 0%,
+    rgba(8, 10, 12, 0.72) 34%,
+    rgba(8, 10, 12, 0.16) 62%,
+    rgba(8, 10, 12, 0) 100%
+  );
+}
+
+/* 05. Conversión (90% - 100%): Soft Stabilization & Transition to Catalog */
+.chapter--exit {
+  align-items: flex-end;
+  justify-content: center;
+  text-align: center;
+}
+
+.chapter--exit .chapter__content {
+  max-width: 660px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chapter--exit .chapter__scrim {
+  background: linear-gradient(
+    0deg,
+    rgba(8, 10, 12, 0.98) 0%,
+    rgba(8, 10, 12, 0.82) 40%,
+    rgba(8, 10, 12, 0.25) 72%,
+    rgba(8, 10, 12, 0) 100%
+  );
+}
+
+/* Mobile Adjustments (390x844 Portrait Showcase: bottles shine unobstructed in upper half, crisp copy below) */
+@media (max-width: 767px) {
+  .hero-lcp-poster {
+    object-fit: contain;
+    object-position: center 22%;
+    background-color: var(--bg-obsidian);
+  }
+
+  .chapter {
+    padding: 4.5rem 1.35rem 2.2rem;
+  }
+
+  .chapter--hero {
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  .chapter--hero .chapter__scrim {
+    background: linear-gradient(
+      0deg,
+      rgba(8, 10, 12, 0.96) 0%,
+      rgba(8, 10, 12, 0.78) 36%,
+      rgba(8, 10, 12, 0) 56%
+    );
+  }
+
+  .chapter--hero .chapter__copy {
+    display: none;
+  }
+
+  .chapter--right,
+  .chapter--left {
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  .chapter--right .chapter__content {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .chapter--right .eyebrow {
+    flex-direction: row;
+  }
+
+  .chapter--right .chapter__scrim,
+  .chapter--left .chapter__scrim,
+  .chapter--center-bottom .chapter__scrim,
+  .chapter--exit .chapter__scrim {
+    background: linear-gradient(
+      0deg,
+      rgba(8, 10, 12, 0.96) 0%,
+      rgba(8, 10, 12, 0.72) 34%,
+      rgba(8, 10, 12, 0) 54%
+    );
+  }
+
+  .chapter__title {
+    font-size: clamp(1.7rem, 7.2vw, 2.2rem);
+    line-height: 1.08;
+  }
+
+  .chapter--hero .chapter__title {
+    font-size: clamp(1.85rem, 7.8vw, 2.35rem);
+  }
+
+  .chapter__copy {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-top: 0.65rem;
+  }
+
+  .chapter__actions {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+    margin-top: 1.15rem;
+  }
+
+  .chapter__actions .btn {
+    flex: 1 1 0;
+    min-height: 44px;
+    padding: 0.68rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .hero-scroll-cue {
+    margin-top: 1rem;
+    font-size: 0.65rem;
+  }
+}
+
+/* Reduced Motion Fallback: Static Hero + Readable Stacked Chapters */
+.scrolly-track.is-reduced-motion {
+  height: auto;
+}
+
+.scrolly-track.is-reduced-motion .scrolly-stage {
+  position: relative;
+  height: auto;
+  min-height: 100svh;
+}
+
+.scrolly-track.is-reduced-motion .chapters-layer {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding: 5.5rem var(--gutter) 3rem;
+}
+
+.scrolly-track.is-reduced-motion .chapter {
+  position: relative;
+  inset: auto;
+  height: auto;
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  background: rgba(8, 10, 12, 0.78);
+  border: 1px solid var(--border-gold);
+  backdrop-filter: blur(8px);
+}
+
+.scrolly-track.is-reduced-motion .chapter__scrim,
+.scrolly-track.is-reduced-motion .scroll-progress,
+.scrolly-track.is-reduced-motion .hero-scroll-cue {
+  display: none;
+}
